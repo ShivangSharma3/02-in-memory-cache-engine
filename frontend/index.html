@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cache inspector</title><link rel="stylesheet" href="css/style.css"><script defer src="js/app.js"></script></head>
+<body><header><strong><b>▤</b> Cache inspector</strong><a href="/docs">API docs ↗</a></header>
+<main><section class="heading"><h1>Memory overview</h1><span id="policy">Connecting…</span></section>
+<section class="metrics"><div>Keys in use<strong id="size">—</strong><progress id="capacity" value="0" max="1"></progress></div><div>Hit rate<strong id="rate">—</strong><progress id="ratio" value="0" max="1"></progress></div><div>Hits / misses<strong id="reads">—</strong></div><div>Evicted / expired<strong id="removed">—</strong></div></section>
+<section class="panels"><form id="editor"><h2>Key editor</h2><div class="fields"><label>Key<input id="key" required value="user:101"></label><label>TTL in seconds<input id="ttl" type="number" min="0.001" step="any" max="86400" placeholder="No expiry"></label></div>
+<label>JSON value<textarea id="value" spellcheck="false">{
+  "name": "Shivang",
+  "active": true
+}</textarea></label>
+<div class="actions"><button>Store value</button><button type="button" id="read">Read</button><button type="button" id="delete">Delete</button></div></form>
+<article><div class="heading"><h2>Response</h2><button id="copy">Copy JSON</button></div>
+<p id="status" role="status">Ready for a command</p><pre id="output">Store a value or read an existing key to inspect the result.</pre>
+<h3>Recent keys in this tab</h3><div id="recent"></div></article></section>
+<footer id="sync">Stats refresh every 3 seconds</footer></main></body></html>
