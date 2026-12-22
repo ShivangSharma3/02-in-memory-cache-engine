@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0c131c;color:#eef4fa;font:15px/1.5 system-ui}
+header,main{width:min(1120px,92%);margin:auto}
+header,.heading,.fields,.actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding:20px 0;border-bottom:1px solid #26313d;font-size:19px}
+b{color:#5de4bc;font-size:26px;vertical-align:middle}
+a,#copy,footer{font-size:13px;text-decoration:none;color:#a8c1cf}
+h1{font-size:clamp(23px,4vw,34px);letter-spacing:-1px;margin:36px 0 20px}
+#policy,#status{color:#67e4bb;font:14px monospace}
+.metrics,.panels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.metrics div,form,article{border:1px solid #2b3845;background:#141f2b;border-radius:14px;padding:22px;min-width:0}
+.metrics div,label,h3{font-size:14px;color:#b1c2d3;font-weight:500}
+.metrics strong{display:block;color:#fff;font:600 26px/1.6 monospace}
+progress{accent-color:#5de4bc;height:7px;width:100%}
+.panels{grid-template-columns:1.1fr 1fr;margin-top:20px}
+h2{margin:0;font-size:20px}
+.fields{margin:20px 0}
+label{display:block;flex:1;min-width:0}
+input,textarea,pre{width:100%;border-radius:8px;background:#0a121b;color:#d5e6f6;border:1px solid #304050;font:15px/1.5 monospace;padding:12px;margin-top:8px}
+textarea{resize:vertical;min-height:155px;color:#a4ebd6}
+pre{min-height:185px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:340px;overflow:auto}
+.actions{justify-content:start;margin-top:14px;flex-wrap:wrap}
+button{background:#233546;color:white;font:600 14px system-ui;padding:12px 16px;border:none;border-radius:8px;cursor:pointer;overflow-wrap:anywhere}
+button:hover{filter:brightness(1.15)}
+.actions button:first-child{background:#60e1b9;color:#072f28}
+#delete{color:#ffaaa5}
+#copy,#recent button{padding:7px 10px;margin:3px}
+#recent:empty:after{content:"No keys accessed yet";color:#99abbf;font-size:14px}
+footer{margin:20px 0}
+@media(max-width:760px){.metrics{grid-template-columns:1fr 1fr}.panels{grid-template-columns:1fr}.metrics div,form,article{padding:14px}.metrics strong{font-size:19px}.actions{gap:6px}button{padding:11px}}
