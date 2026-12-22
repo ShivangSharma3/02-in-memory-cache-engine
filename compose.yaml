@@ -1,0 +1,8 @@
+services:
+  cache:
+    build: .
+    ports:
+      - "127.0.0.1:8001:8000"
+    environment:
+      CACHE_CAPACITY: "1000"
+      CACHE_POLICY: lru
