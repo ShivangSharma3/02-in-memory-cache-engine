@@ -12,7 +12,7 @@ Requires Python 3.11 or newer.
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m uvicorn main:app --port 8001
+python -m uvicorn core.main:app --port 8001
 ```
 
 Open [Swagger UI](http://127.0.0.1:8001/docs). Port 8001 leaves port 8000 available for the URL shortener project.
@@ -22,7 +22,7 @@ Open [Swagger UI](http://127.0.0.1:8001/docs). Port 8001 leaves port 8000 availa
 | `CACHE_CAPACITY` | `1000` | Maximum number of live entries |
 | `CACHE_POLICY` | `lru` | Eviction policy, either `lru` or `lfu` |
 
-To try LFU with a smaller cache, run `CACHE_POLICY=lfu CACHE_CAPACITY=3 python -m uvicorn main:app --port 8001`. To run the containerized version, use `docker compose up --build`.
+To try LFU with a smaller cache, run `CACHE_POLICY=lfu CACHE_CAPACITY=3 python -m uvicorn core.main:app --port 8001`. To run the containerized version, use `docker compose up --build`.
 
 ## Try the API
 
@@ -51,7 +51,7 @@ A TTL can be any positive number up to 86,400 seconds. Omitting it leaves the en
 
 | Path | Responsibility |
 | --- | --- |
-| `main.py` | Uvicorn entry point |
+| `core/main.py` | Uvicorn entry point |
 | `cache_engine/api.py` | Application factory, configuration and HTTP routes |
 | `cache_engine/schemas.py` | Request validation |
 | `cache_engine/engine.py` | Storage, expiration, locking, eviction and metrics |
